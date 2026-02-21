@@ -3,12 +3,17 @@ import { useNavigate } from 'react-router-dom';
 import { useGame } from '../context/GameContext';
 
 export default function DifficultyPage() {
-  const { setDifficulty } = useGame();
+  const { setDifficulty, setSelectedTable } = useGame();
   const navigate = useNavigate();
 
   const handleSelect = (level: 'novice' | 'botanist' | 'pro') => {
     setDifficulty(level);
-    navigate('/quiz');
+    if (level === 'pro') {
+      setSelectedTable(0); // Using 0 or null to indicate no specific table
+      navigate('/quiz');
+    } else {
+      navigate('/select-table');
+    }
   };
 
   return (

@@ -11,7 +11,7 @@ export default function StartPage() {
     e.preventDefault();
     if (name.trim()) {
       setUserName(name);
-      navigate('/select-table');
+      navigate('/difficulty');
     }
   };
 

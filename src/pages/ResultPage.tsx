@@ -8,7 +8,11 @@ export default function ResultPage() {
 
   const handleContinue = () => {
     resetQuiz();
-    navigate('/select-table');
+    if (state.difficulty === 'pro') {
+      navigate('/difficulty');
+    } else {
+      navigate('/select-table');
+    }
   };
 
   const handleRetry = () => {

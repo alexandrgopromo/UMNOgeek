@@ -11,8 +11,8 @@ export default function QuizPage() {
   const TOTAL_QUESTIONS = 8;
 
   useEffect(() => {
-    if (!state.selectedTable) {
-      navigate('/select-table');
+    if (!state.difficulty) {
+      navigate('/difficulty');
       return;
     }
     resetQuiz();
@@ -21,15 +21,34 @@ export default function QuizPage() {
 
   const generateQuestions = () => {
     const newQuestions = [];
-    const table = state.selectedTable || 2;
     
     for (let i = 0; i < TOTAL_QUESTIONS; i++) {
-      // Determine multiplier range based on difficulty
-      let maxMultiplier = 10;
-      if (state.difficulty === 'novice') maxMultiplier = 5;
+      let a, b;
       
-      const b = Math.floor(Math.random() * maxMultiplier) + 1;
-      const correctAnswer = table * b;
+      if (state.difficulty === 'pro') {
+        // Pro: Random 2-9 * Random 2-9
+        a = Math.floor(Math.random() * 8) + 2;
+        b = Math.floor(Math.random() * 8) + 2;
+      } else {
+        // Novice/Botanist: Selected Table * Random 1-10 (or 1-5 for easier start?)
+        // Let's stick to standard 1-10 for now, or maybe 2-9 to avoid trivial ones?
+        // The prompt says "Novice - user selects number... quiz passes in the form of examples where the selected number is the first in the product"
+        // "Botanist - user selects number... selected number can be both first and second"
+        
+        a = state.selectedTable || 2;
+        b = Math.floor(Math.random() * 9) + 1; // 1-9 or 1-10? Let's do 1-10
+        // Actually let's do 2-9 to be consistent with "multiplication table" usually excluding 1 and 10 in some contexts, but 1-10 is standard.
+        b = Math.floor(Math.random() * 10) + 1;
+
+        if (state.difficulty === 'botanist' && Math.random() > 0.5) {
+          // Swap for Botanist
+          const temp = a;
+          a = b;
+          b = temp;
+        }
+      }
+
+      const correctAnswer = a * b;
       
       // Generate wrong options
       const options = new Set<number>();
@@ -44,8 +63,8 @@ export default function QuizPage() {
       }
       
       newQuestions.push({
-        a: table,
-        b: b,
+        a,
+        b,
         options: Array.from(options).sort(() => Math.random() - 0.5),
       });
     }

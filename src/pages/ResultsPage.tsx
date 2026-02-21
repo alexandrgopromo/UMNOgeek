@@ -5,7 +5,7 @@ import { useGame } from '../context/GameContext';
 export default function ResultsPage() {
   const { state, resetQuiz } = useGame();
   const navigate = useNavigate();
-  const table = state.selectedTable || 2;
+  const table = state.selectedTable;
 
   const handleRetry = () => {
     resetQuiz();
@@ -81,38 +81,54 @@ export default function ResultsPage() {
               ))}
             </div>
 
-            {/* Sidebar Table */}
-            <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
-              <div className="flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#2a2018] shadow-lg border border-slate-200 dark:border-slate-700">
-                <div className="relative h-32 bg-primary flex items-end p-6 overflow-hidden">
-                  <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(255,255,255,0.8) 0%, transparent 20%)' }}></div>
-                  <div className="relative z-10 flex flex-col w-full">
-                    <h3 className="text-2xl font-black text-white">Таблица на {table}</h3>
-                    <p className="text-orange-100 text-sm font-medium opacity-90">Запомни для следующего раза!</p>
+            {/* Sidebar Table - Only show if a specific table was selected */}
+            {table ? (
+              <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
+                <div className="flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#2a2018] shadow-lg border border-slate-200 dark:border-slate-700">
+                  <div className="relative h-32 bg-primary flex items-end p-6 overflow-hidden">
+                    <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: 'radial-gradient(circle at 10% 20%, rgba(255,255,255,0.8) 0%, transparent 20%), radial-gradient(circle at 90% 80%, rgba(255,255,255,0.8) 0%, transparent 20%)' }}></div>
+                    <div className="relative z-10 flex flex-col w-full">
+                      <h3 className="text-2xl font-black text-white">Таблица на {table}</h3>
+                      <p className="text-orange-100 text-sm font-medium opacity-90">Запомни для следующего раза!</p>
+                    </div>
+                    <div className="absolute right-4 top-4 text-white opacity-20 rotate-12">
+                      <span className="material-symbols-outlined text-[80px]">calculate</span>
+                    </div>
                   </div>
-                  <div className="absolute right-4 top-4 text-white opacity-20 rotate-12">
-                    <span className="material-symbols-outlined text-[80px]">calculate</span>
+                  <div className="p-6">
+                    <div className="grid grid-cols-1 gap-y-2">
+                      {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
+                        <div key={num} className="flex items-center justify-center py-2 border-b border-dashed border-slate-200 dark:border-slate-700 last:border-0">
+                          <span className="text-slate-900 dark:text-white font-bold text-lg">{table} × {num} = {table * num}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-                <div className="p-6">
-                  <div className="grid grid-cols-1 gap-y-2">
-                    {Array.from({ length: 10 }, (_, i) => i + 1).map((num) => (
-                      <div key={num} className="flex items-center justify-center py-2 border-b border-dashed border-slate-200 dark:border-slate-700 last:border-0">
-                        <span className="text-slate-900 dark:text-white font-bold text-lg">{table} × {num} = {table * num}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
 
-              <button 
-                onClick={handleRetry}
-                className="w-full bg-primary hover:bg-orange-600 text-white rounded-full py-4 text-xl font-bold shadow-lg shadow-orange-200 dark:shadow-none hover:translate-y-[-2px] hover:shadow-xl transition-all active:translate-y-[1px] flex items-center justify-center gap-2 cursor-pointer"
-              >
-                <span className="material-symbols-outlined text-[28px]">replay</span>
-                Попробовать снова
-              </button>
-            </div>
+                <button 
+                  onClick={handleRetry}
+                  className="w-full bg-primary hover:bg-orange-600 text-white rounded-full py-4 text-xl font-bold shadow-lg shadow-orange-200 dark:shadow-none hover:translate-y-[-2px] hover:shadow-xl transition-all active:translate-y-[1px] flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[28px]">replay</span>
+                  Попробовать снова
+                </button>
+              </div>
+            ) : (
+              <div className="lg:col-span-5 flex flex-col gap-6 lg:sticky lg:top-24">
+                 <div className="flex flex-col rounded-2xl overflow-hidden bg-white dark:bg-[#2a2018] shadow-lg border border-slate-200 dark:border-slate-700 p-8 text-center">
+                    <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-4">Случайные примеры</h3>
+                    <p className="text-slate-500 dark:text-slate-400">Ты тренируешь всю таблицу умножения! Так держать!</p>
+                 </div>
+                 <button 
+                  onClick={handleRetry}
+                  className="w-full bg-primary hover:bg-orange-600 text-white rounded-full py-4 text-xl font-bold shadow-lg shadow-orange-200 dark:shadow-none hover:translate-y-[-2px] hover:shadow-xl transition-all active:translate-y-[1px] flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span className="material-symbols-outlined text-[28px]">replay</span>
+                  Попробовать снова
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </main>

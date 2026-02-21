@@ -19,7 +19,7 @@ export default function TableSelectionPage() {
 
   const handleSelect = (num: number) => {
     setSelectedTable(num);
-    navigate('/difficulty');
+    navigate('/quiz');
   };
 
   return (
@@ -34,6 +34,13 @@ export default function TableSelectionPage() {
         <div className="flex flex-1 justify-end gap-8">
           <div className="flex items-center gap-4">
             <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{state.userName || 'Гость'}</span>
+            <button 
+              onClick={() => navigate('/')}
+              className="flex items-center gap-2 rounded-xl h-10 px-4 bg-white border border-slate-200 text-slate-900 text-sm font-bold shadow-sm hover:bg-slate-50 transition-colors dark:bg-slate-800 dark:border-slate-700 dark:text-white dark:hover:bg-slate-700 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-lg">logout</span>
+              <span className="hidden sm:inline">Выход</span>
+            </button>
           </div>
         </div>
       </header>
@@ -71,6 +78,16 @@ export default function TableSelectionPage() {
                 </div>
               </button>
             ))}
+          </div>
+
+          <div className="w-full flex justify-center mt-4">
+            <button 
+              onClick={() => navigate('/difficulty')}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold transition-colors shadow-sm border border-slate-200 dark:border-slate-700 cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-xl">arrow_back</span>
+              <span>Назад</span>
+            </button>
           </div>
         </div>
       </main>
